@@ -29,6 +29,23 @@ public partial class MainViewModel : ObservableObject
     // JSON-only commands operate on this; null when the open document isn't JSON.
     public JsonNodeViewModel? JsonRoot => (CurrentDocument as JsonDocument)?.Root;
 
+    // App version from the assembly (csproj <Version>), without any "+commit" build metadata.
+    public static string AppVersion { get; } = GetAppVersion();
+
+    private static string GetAppVersion()
+    {
+        var assembly = typeof(MainViewModel).Assembly;
+        var info = assembly
+            .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+            is [System.Reflection.AssemblyInformationalVersionAttribute attr, ..] ? attr.InformationalVersion : null;
+        if (!string.IsNullOrEmpty(info))
+        {
+            var plus = info.IndexOf('+');
+            return plus >= 0 ? info[..plus] : info;
+        }
+        return assembly.GetName().Version?.ToString(3) ?? "?";
+    }
+
     public string StatusText =>
         (CurrentPath ?? "No file")
         + (CurrentDocument is not null ? $"  [{CurrentDocument.Format.ToString().ToUpperInvariant()}]" : string.Empty)

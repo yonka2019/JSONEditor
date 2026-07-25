@@ -21,7 +21,7 @@ valid output back. Format is **auto-detected from file content**.
 - Control characters display as escape sequences (`\n`, `\t`, `\r`, `\\`, `\uXXXX`) — values
   stay on one line; typing `\n` in an editor commits a real newline (JSON-style, exact round-trip)
 - Filter box (matches keys/values), dirty `●` indicator, unsaved-changes prompt
-- Format tag `[JSON]` / `[CSV]` / `[XML]` in the status bar
+- Format tag `[JSON]` / `[CSV]` / `[XML]` in the status bar; hover the "EZEditor" wordmark for the app version
 - Dark native theme, custom slim scrollbar, Shift+wheel horizontal scroll
 - Shortcuts: Ctrl+S / Ctrl+Shift+S / Ctrl+O / Ctrl+R
 - Runs elevated (administrator)

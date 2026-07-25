@@ -9,7 +9,7 @@ then saves valid output back. **Format is auto-detected from file content.** Aut
 
 - Solution file is **`EZEditor.slnx`** (the new XML solution format — NOT `.sln`). Use that name:
   - Build: `dotnet build EZEditor.slnx`
-  - Test:  `dotnet test EZEditor.slnx`  (xUnit; **203 tests** — logic, converters, EditableDocument/
+  - Test:  `dotnet test EZEditor.slnx`  (xUnit; **204 tests** — logic, converters, EditableDocument/
     JsonDocument/CsvDocument/XmlDocument/DocumentFactory/service tests, and WPF view smoke tests
     that build the real `MainWindow` on an STA thread). The **test project has `UseWPF=true`**
     (so it can use `Visibility`/construct the window) — that drops the implicit `System.IO` using,
@@ -161,6 +161,8 @@ CSV cell bindings (static converter instance in `BuildCsvColumns`) + column head
 names (control chars invalid in XML names) or number/boolean editors. Data layer untouched —
 saved files keep real characters;
 **Filter** box (keys + values, all formats); format tag `[JSON]`/`[CSV]`/`[XML]` in status bar;
+**hover "EZEditor" wordmark ⇒ version tooltip** (`MainViewModel.AppVersion` static — informational
+version minus `+commit` metadata, bound via `x:Static`);
 dirty `●` in status bar; unsaved‑changes prompt on Open/Reload/Close;
 **Shift+mouse-wheel scrolls horizontally**; **custom slim dark scrollbar** (fixed-size thumb);
 shortcuts **Ctrl+S / Ctrl+Shift+S / Ctrl+O / Ctrl+R**. Default window 760×560.

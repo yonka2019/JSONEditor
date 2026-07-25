@@ -28,6 +28,12 @@ public class MainViewModelTests
     }
 
     [Fact]
+    public void AppVersion_IsSemVer_WithoutBuildMetadata()
+    {
+        Assert.Matches(@"^\d+\.\d+\.\d+$", MainViewModel.AppVersion);
+    }
+
+    [Fact]
     public void OpenPath_LoadsJsonDocument_AndIsNotDirty()
     {
         var path = Path.Combine(Path.GetTempPath(), $"mvm_{Guid.NewGuid():N}.json");
